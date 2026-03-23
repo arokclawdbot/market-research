@@ -4,115 +4,92 @@ AI-powered research briefs and sentiment analysis for **stocks**, **commodities*
 
 Uses [Grok](https://x.ai) (xAI) for real-time X/Twitter sentiment and market analysis.
 
+Includes **R&D Committee mode** — 5 AI perspectives debate to surface actionable alpha.
+
 ## Quick Install
 
-### For Clawdbot Users
-
 ```bash
-# Clone to your skills folder
-git clone https://github.com/arokclawdbot/market-research.git ~/clawd/skills/market-research
+# Create skill directory
+mkdir -p ~/clawd/skills/market-research/scripts
+
+# Download SKILL.md
+curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/SKILL.md \
+  -o ~/clawd/skills/market-research/SKILL.md
+
+# Download scripts
+curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/research.py \
+  -o ~/clawd/skills/market-research/scripts/research.py
+
+curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/sentiment.py \
+  -o ~/clawd/skills/market-research/scripts/sentiment.py
+
+curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/events.py \
+  -o ~/clawd/skills/market-research/scripts/events.py
+
+# Make executable
+chmod +x ~/clawd/skills/market-research/scripts/*.py
 
 # Install dependency
 pip install openai
+```
 
-# Set your xAI API key
+## Setup API Key
+
+Get an xAI key at [console.x.ai](https://console.x.ai) — Grok has **real-time X/Twitter access**.
+
+```bash
+mkdir -p ~/.secrets
 echo "XAI_API_KEY=your-key-here" > ~/.secrets/xai.env
 ```
 
-### Standalone Use
-
-```bash
-git clone https://github.com/arokclawdbot/market-research.git
-cd market-research
-pip install openai
-export XAI_API_KEY="your-key-here"
-```
-
-## Get an xAI API Key
-
-1. Go to [console.x.ai](https://console.x.ai)
-2. Sign up / sign in
-3. Create an API key
-4. Add credits ($5 minimum)
-
-Grok has **real-time X/Twitter access** which makes sentiment analysis actually useful.
-
 ## Usage
 
-### Research Brief (any asset)
-
+### Research Brief
 ```bash
 python scripts/research.py brief --asset AAPL
 python scripts/research.py brief --asset GOLD --save
 python scripts/research.py brief --asset BTC
-python scripts/research.py brief --asset "crude oil"
 ```
 
 ### Sentiment Scan
-
 ```bash
-# Single asset
 python scripts/sentiment.py asset --ticker TSLA
-python scripts/sentiment.py asset --ticker NVDA --window 12h
-
-# Trending in category
 python scripts/sentiment.py trending --category stocks
-python scripts/sentiment.py trending --category commodities --count 15
-python scripts/sentiment.py trending --category crypto
+python scripts/sentiment.py trending --category commodities
 ```
 
 ### Macro Events
-
 ```bash
 python scripts/events.py scan
 python scripts/events.py scan --window 14d --save
 ```
 
-## What You Get
+## R&D Committee Mode
 
-### Asset Brief
-- Current narrative and market perception
-- X/Twitter sentiment breakdown (bulls vs bears)
-- Key signals (flows, positioning, insider activity)
-- Catalyst map (upcoming events)
-- Risk analysis
-- Clear verdict with conviction level
+5 AI committee members with different analytical lenses:
+- **The Quant** — data-driven, statistical patterns
+- **The Contrarian** — challenges consensus, fades crowded trades
+- **The Macro Strategist** — big picture, flows, policy
+- **The Sentiment Analyst** — X/Twitter pulse, narratives
+- **The Risk Manager** — downside scenarios, position sizing
 
-### Sentiment Scan
-- Sentiment score (-1.0 to +1.0)
-- Retail vs smart money analysis
-- Narrative momentum
-- Engagement quality assessment
-- Trading signal
+**Daily Schedule:**
+| Time | Action |
+|------|--------|
+| 8:00 AM | Morning brief notification |
+| 9:00 AM | Committee meeting #1 |
+| 11:00 AM | Mid-day position check |
+| 4:00 PM | Afternoon brief notification |
+| 5:00 PM | Committee meeting #2 |
 
-### Events Calendar
-- Economic data releases
-- Central bank decisions and speeches
-- Major earnings
-- Regulatory events
-- Commodities-specific (OPEC, inventories)
+See SKILL.md for full committee prompt template.
 
-## Customization
-
-Edit the prompts in `scripts/*.py` to adjust:
-- Output format
-- Analysis depth
-- Specific sectors to focus on
-- Risk framing
-
-See `references/prompts.md` for guidance.
-
-## Updates
+## Update
 
 ```bash
-cd ~/clawd/skills/market-research
-git pull
+# Re-run the curl commands above to get latest versions
 ```
 
 ## Credits
 
 Built by [AROK](https://github.com/arokclawdbot) for use with [Clawdbot](https://clawd.bot).
-
----
-
-**Note:** Event dates should be verified against official calendars. AI can occasionally hallucinate specific dates.
