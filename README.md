@@ -1,95 +1,69 @@
 # 📊 Market Research Skill
 
-AI-powered research briefs and sentiment analysis for **stocks**, **commodities**, **crypto**, and **forex**.
+AI-powered research for **stocks**, **commodities**, **crypto**, and **forex** with R&D Committee mode.
 
-Uses [Grok](https://x.ai) (xAI) for real-time X/Twitter sentiment and market analysis.
+---
 
-Includes **R&D Committee mode** — 5 AI perspectives debate to surface actionable alpha.
-
-## Quick Install
+## Get This README
 
 ```bash
-# Create skill directory
-mkdir -p ~/clawd/skills/market-research/scripts
-
-# Download SKILL.md
-curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/SKILL.md \
-  -o ~/clawd/skills/market-research/SKILL.md
-
-# Download scripts
-curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/research.py \
-  -o ~/clawd/skills/market-research/scripts/research.py
-
-curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/sentiment.py \
-  -o ~/clawd/skills/market-research/scripts/sentiment.py
-
-curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/events.py \
-  -o ~/clawd/skills/market-research/scripts/events.py
-
-# Make executable
-chmod +x ~/clawd/skills/market-research/scripts/*.py
-
-# Install dependency
-pip install openai
+curl -fsSL https://raw.githubusercontent.com/arokclawdbot/market-research/main/README.md
 ```
 
-## Setup API Key
+---
 
-Get an xAI key at [console.x.ai](https://console.x.ai) — Grok has **real-time X/Twitter access**.
+## For Clawdbot Users
 
-```bash
-mkdir -p ~/.secrets
-echo "XAI_API_KEY=your-key-here" > ~/.secrets/xai.env
+Copy and paste this message to your bot:
+
+```
+Install the market-research skill:
+
+1. Create the skill directory structure
+2. Curl the SKILL.md from https://raw.githubusercontent.com/arokclawdbot/market-research/main/SKILL.md
+3. Curl the scripts from:
+   - https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/research.py
+   - https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/sentiment.py
+   - https://raw.githubusercontent.com/arokclawdbot/market-research/main/scripts/events.py
+4. Curl the references from:
+   - https://raw.githubusercontent.com/arokclawdbot/market-research/main/references/prompts.md
+5. Make scripts executable
+6. Ensure openai package is installed (pip install openai)
+7. Confirm installation complete
 ```
 
-## Usage
+---
 
-### Research Brief
-```bash
-python scripts/research.py brief --asset AAPL
-python scripts/research.py brief --asset GOLD --save
-python scripts/research.py brief --asset BTC
-```
+## What's Included
 
-### Sentiment Scan
-```bash
-python scripts/sentiment.py asset --ticker TSLA
-python scripts/sentiment.py trending --category stocks
-python scripts/sentiment.py trending --category commodities
-```
+| File | Description |
+|------|-------------|
+| `SKILL.md` | Main skill with R&D Committee prompt templates |
+| `scripts/research.py` | Asset research briefs |
+| `scripts/sentiment.py` | X/Twitter sentiment analysis |
+| `scripts/events.py` | Macro events calendar |
+| `references/prompts.md` | Customizable prompt templates |
 
-### Macro Events
-```bash
-python scripts/events.py scan
-python scripts/events.py scan --window 14d --save
-```
+---
 
-## R&D Committee Mode
+## Requirements
 
-5 AI committee members with different analytical lenses:
-- **The Quant** — data-driven, statistical patterns
-- **The Contrarian** — challenges consensus, fades crowded trades
-- **The Macro Strategist** — big picture, flows, policy
-- **The Sentiment Analyst** — X/Twitter pulse, narratives
-- **The Risk Manager** — downside scenarios, position sizing
+- Python 3.10+
+- `openai` package
+- xAI API key (get at [console.x.ai](https://console.x.ai))
 
-**Daily Schedule:**
+---
+
+## R&D Committee Schedule
+
 | Time | Action |
 |------|--------|
-| 8:00 AM | Morning brief notification |
+| 8:00 AM | Morning brief |
 | 9:00 AM | Committee meeting #1 |
-| 11:00 AM | Mid-day position check |
-| 4:00 PM | Afternoon brief notification |
+| 11:00 AM | Mid-day check |
+| 4:00 PM | Afternoon brief |
 | 5:00 PM | Committee meeting #2 |
 
-See SKILL.md for full committee prompt template.
+---
 
-## Update
-
-```bash
-# Re-run the curl commands above to get latest versions
-```
-
-## Credits
-
-Built by [AROK](https://github.com/arokclawdbot) for use with [Clawdbot](https://clawd.bot).
+Built by [AROK](https://github.com/arokclawdbot)
